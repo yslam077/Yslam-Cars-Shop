@@ -2,20 +2,21 @@ import 'dart:math';
 
 class ProductRepository {
   final names = [
-    "avalon",
-    "gelly",
-    "genesis",
-    "grandeur",
-    "lexus",
-    "lexus600",
-    "m8",
-    "maybach",
-    "mercedes",
-    "porshce",
-    "toyota 55",
-    "toyota75",
-    "toyota80",
+    "Avalon",
+    "Gelly",
+    "Genesis",
+    "Grandeur",
+    "Lexus Es350",
+    "Lexus LX600",
+    "BMW M8",
+    "Maybach",
+    "Mercedes",
+    "Porshce",
+    "Toyota 55",
+    "Toyota 75",
+    "Toyota 80",
   ];
+  // final Map<String, List<String>> galleries = {'lexus': ["assets/lexus.jfif","assets/lexus.jfif","assets/lexus.jfif",]};
   List<String> images = <String>[
     "assets/avalon.jfif",
     "assets/gelly.webp",
@@ -88,8 +89,34 @@ class ProductRepository {
     return products;
   }
 
-  Future<ProductDetailMode> getProductDEtail(ProductModel model) async {
-    return ProductDetailMode(product: model);
+  Future<List<ProductDetailMode>> getProductDEtail(ProductModel model) async {
+    Future.delayed(const Duration(milliseconds: 200));
+    return [
+      ProductDetailMode(
+        'polny',
+        'awtomat',
+        'sedan',
+        100000,
+        "white",
+        2.0,
+        99887766,
+        true,
+        false,
+        product: model,
+      ),
+      ProductDetailMode(
+        'polny',
+        'awtomat',
+        'sedan',
+        100000,
+        "red",
+        2.0,
+        99887766,
+        true,
+        false,
+        product: model,
+      ),
+    ];
   }
 }
 
@@ -109,6 +136,25 @@ class ProductModel {
 
 class ProductDetailMode {
   final ProductModel product;
-
-  new({required this.product});
+  final String priwod;
+  final String karopka;
+  final String kuzow;
+  final int probeg;
+  final String color;
+  final double engine;
+  final int phone;
+  final bool credit;
+  final bool obmen;
+  new(
+    this.priwod,
+    this.karopka,
+    this.kuzow,
+    this.probeg,
+    this.color,
+    this.engine,
+    this.phone,
+    this.credit,
+    this.obmen, {
+    required this.product,
+  });
 }
