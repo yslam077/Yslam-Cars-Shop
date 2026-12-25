@@ -22,7 +22,6 @@ class CarDetailBottom extends StatelessWidget {
       ),
     );
   }
-
   Widget button(IconData icon, Color color, int value, int flex) {
     return Expanded(
       flex: flex,
@@ -30,6 +29,7 @@ class CarDetailBottom extends StatelessWidget {
         color: color,
         borderRadius: BorderRadius.circular(12),
         clipBehavior: Clip.antiAlias,
+        //inkewl yagny oz parametr berya card yaly
         child: InkWell(
           onTap: () => onTap(value),
           child: SizedBox.expand(child: Icon(icon, color: Colors.white)),

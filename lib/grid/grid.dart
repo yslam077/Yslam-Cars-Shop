@@ -28,7 +28,6 @@ class _GridWidget extends State<GridWidget> {
 
           return Column(
             children: [
-              // СВЕРХУ: прокрутка влево-вправо
               SizedBox(
                 height: 290,
                 child: ListView.builder(
@@ -48,7 +47,6 @@ class _GridWidget extends State<GridWidget> {
                   },
                 ),
               ),
-              // СНИЗУ: карточки
               Expanded(
                 child: GridView.builder(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
