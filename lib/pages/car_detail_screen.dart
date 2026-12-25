@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:project2/bottomnavigation/car_detail_bottom.dart';
 import 'package:project2/data/product_data.dart';
 import 'package:project2/grid/modal.dart';
 import 'package:project2/pages/car_detail_screnn2.dart';
@@ -20,6 +21,7 @@ class _CarDetailScreenState extends State<CarDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: CarDetailBottom(onTap: (int value) {}),
       appBar: AppBar(
         title: Text(
           widget.product.name,
