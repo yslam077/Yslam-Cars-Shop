@@ -25,17 +25,23 @@ class Appbarwidget extends StatelessWidget implements PreferredSizeWidget {
                   color: Color.fromARGB(255, 0, 77, 140),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(
-                  'Bas sahypasy',
-                  maxLines: 1,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.home, color: Colors.white, size: 16),
+                    Text(
+                      'Bas sahypasy',
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -53,17 +59,23 @@ class Appbarwidget extends StatelessWidget implements PreferredSizeWidget {
                   color: Color.fromARGB(255, 0, 77, 140),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(
-                  'Awtoulaglar',
-                  maxLines: 1,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.car_crash, color: Colors.white, size: 16),
+                    Text(
+                      'Awtoulaglar',
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -81,17 +93,23 @@ class Appbarwidget extends StatelessWidget implements PreferredSizeWidget {
                   color: Color.fromARGB(255, 0, 77, 140),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(
-                  'Habarlar',
-                  maxLines: 1,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.newspaper, color: Colors.white, size: 16),
+                    Text(
+                      'Habarlar',
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
