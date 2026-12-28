@@ -1,6 +1,11 @@
 import 'dart:math';
 
+import 'package:dio/dio.dart';
+import 'package:project2/data/category_model.dart';
+
 class ProductRepository {
+  final Dio dio = Dio();
+  List<CategoryModel>? _cacheCategories;
   final names = [
     "Avalon",
     "Gelly",
@@ -157,6 +162,30 @@ class ProductRepository {
         product: model,
       ),
     ];
+  }
+
+  Future<List<CategoryModel>?> getCategories() async {
+    if (_cacheCategories != null && _cacheCategories!.isNotEmpty) {
+      return _cacheCategories!;
+    }
+
+    try {
+      final response = await dio.get(
+        'https://admin.mbium.com/api/buyer/catalog/categories/tree',
+      );
+
+      if (response.statusCode == 200) {
+        final result = (response.data['data'] as List)
+            .map((item) => CategoryModel.fromJson(item))
+            .toList();
+        _cacheCategories = result;
+        return result;
+      }
+
+      Exception('error');
+    } catch (e) {
+      print(e);
+    }
   }
 }
 

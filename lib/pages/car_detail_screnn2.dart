@@ -38,7 +38,7 @@ class _CarDetailScrenn2State extends State<CarDetailScrenn2> {
                   row('Probeg', '${d.probeg} KM'),
                   row('Renki', d.color),
                   row('Engine', '${d.engine} L'),
-                  row('Telefon', '+993 ${d.phone}'),
+                  row('Telefon', '+${d.phone}'),
                   row('Kredit', d.credit ? 'bar' : 'yok'),
                   row('Обмен', d.obmen ? 'bar' : 'yok'),
                 ],
