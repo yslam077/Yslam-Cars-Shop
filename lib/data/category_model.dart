@@ -1,6 +1,4 @@
 import 'dart:convert';
-
-/// Парсинг списка категорий из строки JSON.
 List<CategoryModel> categoryListFromJson(String source) =>
     (jsonDecode(source) as List<dynamic>)
         .map((e) => CategoryModel.fromJson(e as Map<String, dynamic>))
@@ -99,8 +97,6 @@ class CategoryModel {
       'children': children.map((e) => e.toJson()).toList(),
     };
   }
-
-  /// Название по коду языка: 'ru', 'en', иначе туркменское.
   String localizedName(String languageCode) {
     switch (languageCode) {
       case 'ru':
