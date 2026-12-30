@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project2/categories/category_detail_view.dart';
 import 'package:project2/data/category_model.dart';
 
 class CategoryDetailPage extends StatelessWidget {
@@ -8,22 +9,56 @@ class CategoryDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(model.name)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Image.network('http://216.250.12.16${model.image.toString()}'),
-          const SizedBox(height: 16),
-          Text(
-            model.name,
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 8),
-          Text('Русский: ${model.nameRu}'),
-          Text('English: ${model.nameEng}'),
-          const SizedBox(height: 8),
-          Text(model.seoDescription ?? 'Tekst yok'),
-        ],
+      // appBar: AppBar(title: Text(model.name)),
+      body: GridView.builder(
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisSpacing: 2,
+          crossAxisCount: 3,
+        ),
+        itemCount: model.children.length,
+        itemBuilder: (BuildContext context, int index) {
+          final category = model.children[index];
+          return GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => CategoryDetailView(widget:category)),
+              );
+            },
+            child: Column(
+              children: [
+                Expanded(
+                  child: CircleAvatar(
+                    radius: 45,
+                    backgroundImage: NetworkImage(category.thumbnail ?? ''),
+                  ),
+                ),
+
+                Text(category.name, maxLines: 1, textAlign: TextAlign.center),
+              ],
+            ),
+          );
+
+          /*
+          CircleAvatar(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.network(
+                  category.thumbnail.toString(),
+                  fit: BoxFit.fill,
+                  errorBuilder: (context, error, stackTrace) =>
+                      Icon(Icons.error),
+                ),
+                Text(
+                  category.name,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          );*/
+        },
       ),
     );
   }

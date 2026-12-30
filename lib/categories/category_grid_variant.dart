@@ -16,22 +16,27 @@ class _CategoryGridVariantState extends State<CategoryGridVariant> {
   @override
   Widget build(BuildContext context) {
     if (widget.categories.isEmpty) {
-      return const Center(child: Text('Kategoritya tapylmady'));
+      return Text('categoirya tapylmady');
     }
-
+    //cep tarapy
     final selected = widget.categories[selectedIndex];
-    final rightList = selected.hasChildren ? selected.children : [selected];
-
+    // childern children gorkezya yok bolsa categoriyan ozuni
+    final rightSeleceted = selected.hasChildren
+        ? selected.children
+        : [selected];
     return Row(
       children: [
         Expanded(
           flex: 3,
           child: ListView.builder(
+            //categoriyan sanyny alyan ance sanakdygyny
             itemCount: widget.categories.length,
-            itemBuilder: (context, index) {
+            itemBuilder: (BuildContext context, int index) {
+              //categoriyalary alyar hemsini
               final cat = widget.categories[index];
+              //saylanany aktiw edmek ucin
               final isSelected = index == selectedIndex;
-
+              //basylanda sag tarapy tazelap gorkezyar
               return GestureDetector(
                 onTap: () {
                   setState(() {
@@ -41,7 +46,7 @@ class _CategoryGridVariantState extends State<CategoryGridVariant> {
                 child: Card(
                   color: isSelected ? Colors.blueAccent : Colors.white,
                   child: Padding(
-                    padding: const EdgeInsets.all(12),
+                    padding: EdgeInsets.all(12),
                     child: Text(
                       cat.name,
                       style: TextStyle(
@@ -57,10 +62,9 @@ class _CategoryGridVariantState extends State<CategoryGridVariant> {
         Expanded(
           flex: 7,
           child: ListView.builder(
-            itemCount: rightList.length,
-            itemBuilder: (context, index) {
-              final item = rightList[index];
-
+            itemCount: rightSeleceted.length,
+            itemBuilder: (BuildContext context, int index) {
+              final item = rightSeleceted[index];
               return GestureDetector(
                 onTap: () {
                   Navigator.push(
@@ -72,11 +76,8 @@ class _CategoryGridVariantState extends State<CategoryGridVariant> {
                 },
                 child: Card(
                   child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      item.name,
-                      style: const TextStyle(fontSize: 16),
-                    ),
+                    padding: EdgeInsets.all(12),
+                    child: Text(item.name, style: TextStyle(fontSize: 16)),
                   ),
                 ),
               );

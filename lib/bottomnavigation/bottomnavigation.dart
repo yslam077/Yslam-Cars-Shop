@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:project2/Settings/settings.dart';
 import 'package:project2/categories/category.dart';
 import 'package:project2/grid/grid.dart';
 import 'package:project2/Appbar/Appbar.dart';
@@ -32,6 +33,7 @@ class _BottomnavigationState extends State<Bottomnavigation> {
           AwtoWidget(),
           NewsWidget(),
           CategoriesWidget(),
+          Settings(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -56,6 +58,10 @@ class _BottomnavigationState extends State<Bottomnavigation> {
           BottomNavigationBarItem(
             icon: Icon(Icons.category),
             label: 'category',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: 'settings',
           ),
         ],
       ),

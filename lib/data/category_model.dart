@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 List<CategoryModel> categoryListFromJson(String source) =>
     (jsonDecode(source) as List<dynamic>)
         .map((e) => CategoryModel.fromJson(e as Map<String, dynamic>))
@@ -58,7 +59,9 @@ class CategoryModel {
       slug: json['slug'] as String? ?? '',
       icon: json['icon'] as String?,
       image: json['image'] as String?,
-      thumbnail: json['thumbnail'] as String?,
+      thumbnail: json['thumbnail'] == null
+          ? null
+          : json['thumbnail'] as String?,
       order: json['order'] as int? ?? 0,
       seoTitle: json['seo_title'] as String?,
       seoDescription: json['seo_description'] as String?,
@@ -97,6 +100,7 @@ class CategoryModel {
       'children': children.map((e) => e.toJson()).toList(),
     };
   }
+
   String localizedName(String languageCode) {
     switch (languageCode) {
       case 'ru':
