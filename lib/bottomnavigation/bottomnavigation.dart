@@ -60,8 +60,8 @@ class _BottomnavigationState extends State<Bottomnavigation> {
             label: 'category',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'settings',
+            icon: Icon(Icons.person),
+            label: 'Profil',
           ),
         ],
       ),

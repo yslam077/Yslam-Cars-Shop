@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:project2/Material/my_checkbox.dart';
 import 'package:project2/Material/my_list_tile.dart';
+import 'package:project2/Profil/profil.dart';
+import 'package:project2/Settings/settings_page1.dart';
 
 class Settings extends StatefulWidget {
-  const new({super.key});
+  const Settings({super.key});
 
   @override
   State<Settings> createState() => _SettingsState();
@@ -17,39 +19,21 @@ class _SettingsState extends State<Settings> {
     return Scaffold(
       body: Column(
         children: [
-
-          MyListTile(
-            title: 'title1 ',
-            icon: Icons.notifications_active_outlined,
-            trailingIcon: Icons.arrow_right,
-            onTap: () {},
-            image: 'assets/maybah.webp',
-          ),
-
-          MyListTile(
-            title: 'title1 ',
-            icon: Icons.notifications_active_outlined,
-            trailingIcon: Icons.arrow_right,
-            onTap: () {},
-          ),
-
-          MyListTile(
-            title: 'title1 ',
-            icon: Icons.notifications_active_outlined,
-            trailingIcon: Icons.arrow_right,
-            onTap: () {},
-          ),
-          MyListTile(
-            title: 'title1 ',
-            icon: Icons.notifications_active_outlined,
-            trailingIcon: Icons.arrow_right,
-            onTap: () {},
-          ),
-          MyListTile(
-            title: 'title1 ',
-            icon: Icons.notifications_active_outlined,
-            trailingIcon: Icons.arrow_right,
-            onTap: () {},
+          Profil(),
+          Card(
+            color: Color(0xFF141416),
+            clipBehavior: Clip.antiAlias,
+            child: MyListTile(
+              title: 'settings',
+              icon: Icons.settings,
+              trailingIcon: Icons.chevron_right_outlined,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => SettingsPage1()),
+                );
+              },
+            ),
           ),
         ],
       ),
@@ -73,26 +57,26 @@ class _SettingsState extends State<Settings> {
 //             value: _chekbox2,
 //           ),
 //CheckboxListTile(
-          //   value: _chekbox1,
+//   value: _chekbox1,
 
-          //   onChanged: (value) {
-          //     print(value);
-          //     setState(() {
-          //       _chekbox1 = value!;
-          //     });
-          //   },
+//   onChanged: (value) {
+//     print(value);
+//     setState(() {
+//       _chekbox1 = value!;
+//     });
+//   },
 
-          //   title: Text('chek box'),
-          // ),
+//   title: Text('chek box'),
+// ),
 
-          // SwitchListTile(
-          //   value: _chekbox2,
-          //   onChanged: (value) {
-          //     setState(() {
-          //       _chekbox2 = value!;
-          //     });
-          //   },
-          //   title: Text('switch'),
-          // ),
+// SwitchListTile(
+//   value: _chekbox2,
+//   onChanged: (value) {
+//     setState(() {
+//       _chekbox2 = value!;
+//     });
+//   },
+//   title: Text('switch'),
+// ),
 
-          // RadioListTile(value: false),
+// RadioListTile(value: false),
