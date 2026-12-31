@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:project2/Material/my_list_tile.dart';
+import 'package:project2/Settings/Pages/yuzlenmeler.dart';
 
 class SettingsPage1 extends StatefulWidget {
   const SettingsPage1({super.key});
@@ -17,45 +18,88 @@ class _SettingsPage1State extends State<SettingsPage1> {
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.only(top: 10, right: 10, left: 10),
                 child: Card(
                   color: Color(0xFF141416),
                   clipBehavior: Clip.antiAlias,
-                  child: Padding(
-                    padding: EdgeInsets.all(15),
-                    child: Column(
-                      children: [
-                        MyListTile(
-                          title: 'Ýüzlenmeler',
-                          onTap: () {},
-                          trailingIcon: Icons.notifications_outlined,
-                        ),
-                        Divider(color: Colors.white),
-                        MyListTile(
-                          title: 'Funksiyalar',
-                          onTap: () {},
-                          trailingIcon: Icons.grid_view_rounded,
-                        ),
-                        Divider(color: Colors.white),
-                        MyListTile(
-                          title: 'Chat',
-                          onTap: () {},
-                          trailingIcon: Icons.chat_bubble,
-                        ),
-                        Divider(color: Colors.white),
-                        MyListTile(
-                          title: 'Maglumat saklayjy',
-                          onTap: () {},
-                          trailingIcon: Icons.pie_chart,
-                        ),
-                        Divider(color: Colors.white),
-                        MyListTile(
-                          title: 'Diller',
-                          onTap: () {},
-                          trailingIcon: Icons.language,
-                        ),
-                      ],
-                    ),
+                  child: Column(
+                    children: [
+                      MyListTile(
+                        title: 'Ýüzlenmeler',
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => Yuzlenmeler()),
+                          );
+                        },
+                        icon: Icons.notifications_outlined,
+                        trailingIcon: Icons.chevron_right_rounded,
+                      ),
+                      Divider(color: Colors.white),
+                      MyListTile(
+                        title: 'Funksiyalar',
+                        onTap: () {},
+                        icon: Icons.grid_view_rounded,
+                        trailingIcon: Icons.chevron_right_rounded,
+                      ),
+                      Divider(color: Colors.white),
+                      MyListTile(
+                        title: 'Chat',
+                        onTap: () {},
+                        icon: Icons.chat_bubble,
+                        trailingIcon: Icons.chevron_right_rounded,
+                      ),
+                      Divider(color: Colors.white),
+                      MyListTile(
+                        title: 'Maglumat saklayjy',
+                        onTap: () {},
+                        icon: Icons.pie_chart,
+                        trailingIcon: Icons.chevron_right_rounded,
+                      ),
+                      Divider(color: Colors.white),
+                      MyListTile(
+                        title: 'Diller',
+                        onTap: () {},
+                        icon: Icons.language,
+                        trailingIcon: Icons.chevron_right_rounded,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(10),
+                child: Card(
+                  color: Color(0xFF141416),
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    children: [
+                      MyListTile(
+                        title: 'Akkaund Goragy',
+                        onTap: () {},
+                        icon: Icons.security,
+                        trailingIcon: Icons.chevron_right_rounded,
+                      ),
+                      MyListTile(
+                        title: 'Ulgamlar ulandyryjy',
+                        onTap: () {},
+                        icon: Icons.phone_android_rounded,
+                        trailingIcon: Icons.chevron_right_rounded,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(10),
+                child: Card(
+                  color: Color(0xFF141416),
+                  clipBehavior: Clip.antiAlias,
+                  child: MyListTile(
+                    title: 'Biz hakda',
+                    onTap: () {},
+                    icon: Icons.info_outline,
+                    trailingIcon: Icons.chevron_right_rounded,
                   ),
                 ),
               ),
