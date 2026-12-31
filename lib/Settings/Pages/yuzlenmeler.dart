@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:project2/Material/my_checkbox.dart';
 import 'package:project2/Material/my_list_tile.dart';
 
-class Yuzlenmeler extends StatelessWidget {
+class Yuzlenmeler extends StatefulWidget {
   const Yuzlenmeler({super.key});
 
+  @override
+  State<Yuzlenmeler> createState() => _YuzlenmelerState();
+}
+
+class _YuzlenmelerState extends State<Yuzlenmeler> {
+  bool _chechkbox = false;
+  bool _chechkbox2 = false;
+  bool _chechkbox3 = false;
+  bool _chechkbox4 = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -107,6 +117,65 @@ class Yuzlenmeler extends StatelessWidget {
                         onTap: () {},
                         icon: Icons.save_alt_rounded,
                         trailingIcon: Icons.chevron_right_rounded,
+                      ),
+                      MyCheckbox(
+                        ontap: (value) {
+                          setState(() {
+                            _chechkbox = value;
+                          });
+                        },
+                        icon: Icons.insert_chart_outlined_rounded,
+                        title: 'Trenda',
+                        value: _chechkbox,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Text(
+                  'Programalar',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
+                const SizedBox(height: 5),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  elevation: 0,
+                  color: Color(0xFF141416),
+                  margin: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Column(
+                    children: [
+                      MyCheckbox(
+                        ontap: (value) {
+                          setState(() {
+                            _chechkbox2 = value;
+                          });
+                        },
+                        icon: Icons.notifications,
+                        title: 'Gelen smslar',
+                        value: _chechkbox2,
+                      ),
+                      MyCheckbox(
+                        ontap: (value) {
+                          setState(() {
+                            _chechkbox3 = value;
+                          });
+                        },
+                        icon: Icons.phonelink_ring_outlined,
+                        title: 'Wybrasiya telefony',
+                        value: _chechkbox3,
+                      ),
+                      MyCheckbox(
+                        ontap: (value) {
+                          setState(() {
+                            _chechkbox4 = value;
+                          });
+                        },
+                        icon: Icons.volume_up_rounded,
+                        title: 'Programan sesi',
+                        value: _chechkbox4,
                       ),
                     ],
                   ),
