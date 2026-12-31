@@ -15,19 +15,34 @@ class _YuzlenmelerState extends State<Yuzlenmeler> {
   bool _chechkbox2 = false;
   bool _chechkbox3 = false;
   bool _chechkbox4 = false;
+  bool _chechkbox5 = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(15),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Calt sazlamalar',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: InkWell(child: Icon(Icons.chevron_left_rounded)),
+                    ),
+                    Text(
+                      'Yuzlenmeler',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 Row(
@@ -178,6 +193,31 @@ class _YuzlenmelerState extends State<Yuzlenmeler> {
                         value: _chechkbox4,
                       ),
                     ],
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Text(
+                  'Beylekiler',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
+                const SizedBox(height: 5),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  elevation: 0,
+                  color: Color(0xFF141416),
+                  margin: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: MyCheckbox(
+                    ontap: (value) {
+                      setState(() {
+                        _chechkbox5 = value;
+                      });
+                    },
+                    title: 'Beyleki Akkaunt',
+                    value: _chechkbox5,
+                    icon: Icons.person_outline_rounded,
                   ),
                 ),
               ],
