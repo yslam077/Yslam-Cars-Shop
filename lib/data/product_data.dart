@@ -2,10 +2,12 @@ import 'dart:math';
 
 import 'package:dio/dio.dart';
 import 'package:project2/data/category_model.dart';
+import 'package:project2/data/category_model_view.dart';
 
 class ProductRepository {
   final Dio dio = Dio();
   List<CategoryModel>? _cacheCategories;
+  List<CategoryViewModel>? _cacheCategoryViews;
   final names = [
     "Avalon",
     "Gelly",
@@ -186,6 +188,28 @@ class ProductRepository {
     } catch (e) {
       print(e);
     }
+  }
+
+  Future<List<CategoryViewModel>?> getCategorieView() async {
+    if (_cacheCategoryViews != null && _cacheCategoryViews!.isNotEmpty) {
+      return _cacheCategoryViews;
+    }
+    try {
+      final response = await dio.get(
+        'https://admin.mbium.com/api/buyer/catalog/products',
+      );
+      if (response.statusCode == 200) {
+        final result = (response.data['data'] as List)
+            .map((item) => CategoryViewModel.fromJson(item))
+            .toList();
+        _cacheCategoryViews = result;
+        return _cacheCategoryViews;
+      }
+      Exception('error');
+    } catch (e) {
+      print(e);
+    }
+    return null;
   }
 }
 

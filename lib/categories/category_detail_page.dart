@@ -22,15 +22,28 @@ class CategoryDetailPage extends StatelessWidget {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => CategoryDetailView(widget:category)),
+                MaterialPageRoute(
+                  builder: (context) => CategoryDetailView(category: category),
+                ),
               );
             },
             child: Column(
               children: [
-                Expanded(
-                  child: CircleAvatar(
-                    radius: 45,
-                    backgroundImage: NetworkImage(category.thumbnail ?? ''),
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            CategoryDetailView(category: category),
+                      ),
+                    );
+                  },
+                  child: Expanded(
+                    child: CircleAvatar(
+                      radius: 45,
+                      backgroundImage: NetworkImage(category.thumbnail ?? ''),
+                    ),
                   ),
                 ),
 
