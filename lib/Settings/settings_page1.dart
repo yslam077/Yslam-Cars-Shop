@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:project2/Material/my_list_tile.dart';
+import 'package:project2/Settings/Pages/chatlar_settings.dart';
 import 'package:project2/Settings/Pages/funksiyalar.dart';
 import 'package:project2/Settings/Pages/yuzlenmeler.dart';
 
@@ -73,7 +74,14 @@ class _SettingsPage1State extends State<SettingsPage1> {
                         Divider(color: Colors.white),
                         MyListTile(
                           title: 'Chat',
-                          onTap: () {},
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ChatlarSettings(),
+                              ),
+                            );
+                          },
                           icon: Icons.chat_bubble,
                           trailingIcon: Icons.chevron_right_rounded,
                         ),
